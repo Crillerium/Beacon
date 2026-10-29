@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">信标</string>
+    <string name="app_tagline">给每样东西，留一个最后出现的坐标。</string>
+</resources>

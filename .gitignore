@@ -1,0 +1,26 @@
+# Gradle and Android build outputs
+.gradle/
+.gradle-user/
+.kotlin/
+**/build/
+captures/
+
+# Local machine configuration
+local.properties
+
+# Android Studio and IntelliJ IDEA
+.idea/
+*.iml
+
+# Signing material
+*.jks
+*.keystore
+
+# Manual emulator evidence and UI dumps
+/beacon-*.png
+/beacon-*.xml
+/window.xml
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
