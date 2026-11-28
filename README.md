@@ -21,7 +21,7 @@
 - 系统 `geo:` Intent 地图跳转，不接入地图 SDK。
 - 通过 FileProvider 分享缓存目录中的临时 JPEG 副本，并移除复制品的 EXIF GPS 数据。
 - 启动时清理未完成拍摄、过期撤销文件、孤立照片和分享导出文件。
-- 明暗主题、固定深色相机主题、横屏/宽屏布局、系统栏安全区域、长文本换行、大字体和基础无障碍语义。
+- 明暗应用主题、固定暖白亮色相机主题、横屏/宽屏布局、系统栏安全区域、长文本换行、大字体和基础无障碍语义。
 - 应用界面仅使用简体中文。
 
 “撤销”只适用于更新已有物品。首次创建没有旧记录可恢复，因此不会显示撤销操作。
@@ -55,7 +55,7 @@
 
 ### Material 3 Expressive 已知偏差
 
-产品规格要求以 `MaterialExpressiveTheme` 作为唯一根主题。Material 3 `1.4.0` 的 `material3-android` 产物虽然包含相关 JVM 字节码，但 `MaterialExpressiveTheme`、`ExperimentalMaterial3ExpressiveApi` 与 `MotionScheme` 在 Kotlin 元数据中仍被标记为 `internal`，应用代码直接引用时无法通过编译。因此当前实现使用稳定的 `MaterialTheme`，统一配置品牌语义色、排版、形状和间距令牌，并在相机页使用独立固定深色主题。
+产品规格要求以 `MaterialExpressiveTheme` 作为唯一根主题。Material 3 `1.4.0` 的 `material3-android` 产物虽然包含相关 JVM 字节码，但 `MaterialExpressiveTheme`、`ExperimentalMaterial3ExpressiveApi` 与 `MotionScheme` 在 Kotlin 元数据中仍被标记为 `internal`，应用代码直接引用时无法通过编译。因此当前实现使用稳定的 `MaterialTheme`，统一配置品牌语义色、排版、形状和间距令牌，并在相机页使用固定暖白亮色主题。
 
 品牌色、状态反馈和局部动效按 Expressive 的克制方向实现，但根主题直接调用 `MaterialExpressiveTheme` 的规格项尚未满足。后续 Material 3 公开稳定这些 API 后，应在同一依赖发布通道内迁移并重新完成编译、Lint 和真机验证。
 
@@ -101,7 +101,7 @@ adb shell am start -n "com.example.beacon/.MainActivity"
 
 ## 已执行验证
 
-验证日期：2026-10-28。
+验证日期：2026-11-28。
 
 - `.\gradlew.bat test`：通过，23 个 JVM 单元测试全部成功。
   - `BeaconRepositoryTest`：10
@@ -111,8 +111,8 @@ adb shell am start -n "com.example.beacon/.MainActivity"
   - `WatermarkContentTest`：3
 - `.\gradlew.bat lint`：通过，`0 errors, 5 warnings`。
 - `.\gradlew.bat assembleDebug`：通过。
-- Debug APK：23,142,317 字节，构建时间 `2026-10-28 09:36:15 +08:00`。
-- Debug APK SHA-256：`D85C41E2EE2393E3AFB110B95D54DCC9BBC03A57C6A4EB648AE25536E10572E9`。
+- Debug APK：23,142,317 字节，构建时间 `2026-10-29 23:25:46 +08:00`。
+- Debug APK SHA-256：`4BCB866286EBD62E0FE2B16E25591B73E0BFBE493639C322344B8B2E2156AB04`。
 
 Lint 的 5 条警告均为非阻断项：4 条依赖更新提示（Gradle、Coil、Coroutines），以及 `mipmap-anydpi-v26` 的冗余目录提示。后者不能直接合并：当前 AAPT 资源解析需要保留 `mipmap-anydpi` 与 `mipmap-anydpi-v26` 两套启动图标资源。
 
