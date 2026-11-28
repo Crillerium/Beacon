@@ -81,18 +81,7 @@ val BeaconDarkColors = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6),
 )
 
-val BeaconCameraColors: ColorScheme = darkColorScheme(
-    primary = Color(0xFFFFB68F),
-    onPrimary = Color(0xFF4D1B00),
-    primaryContainer = Color(0xFF6D2A06),
-    onPrimaryContainer = Color(0xFFFFDBCC),
-    surface = Color(0xFF090807),
-    onSurface = Color(0xFFF4DED4),
-    surfaceContainer = Color(0xFF1E1B19),
-    surfaceContainerHigh = Color(0xFF2B2724),
-    onSurfaceVariant = Color(0xFFD8C2B8),
-    outline = Color(0xFFA08D84),
-)
+val BeaconCameraColors: ColorScheme = BeaconLightColors
 
 private val BeaconShapes = Shapes(
     extraSmall = RoundedCornerShape(12.dp),
