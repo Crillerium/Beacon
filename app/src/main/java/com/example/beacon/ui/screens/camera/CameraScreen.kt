@@ -162,15 +162,15 @@ fun CameraScreen(
 private fun CameraSystemBars() {
     val context = LocalContext.current
     val view = LocalView.current
-    val lightSystemBars = !isSystemInDarkTheme()
+    val appSystemBarsUseDarkIcons = !isSystemInDarkTheme()
     DisposableEffect(Unit) {
         val window = (context as? Activity)?.window
         val controller = window?.let { WindowCompat.getInsetsController(it, view) }
-        controller?.isAppearanceLightStatusBars = false
-        controller?.isAppearanceLightNavigationBars = false
+        controller?.isAppearanceLightStatusBars = true
+        controller?.isAppearanceLightNavigationBars = true
         onDispose {
-            controller?.isAppearanceLightStatusBars = lightSystemBars
-            controller?.isAppearanceLightNavigationBars = lightSystemBars
+            controller?.isAppearanceLightStatusBars = appSystemBarsUseDarkIcons
+            controller?.isAppearanceLightNavigationBars = appSystemBarsUseDarkIcons
         }
     }
 }
@@ -423,101 +423,107 @@ private fun CameraCaptureUi(
         }
     }
 
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxSize()
-            .semantics { role = Role.Image },
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        val landscape = maxWidth > maxHeight
-        if (landscape) {
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .safeDrawingPadding(),
-            ) {
-                CameraViewport(
-                    previewView = previewView,
-                    controller = controller,
-                    targetName = targetName,
-                    locationStatus = locationStatus,
-                    zoomRatio = zoomRatio,
-                    onZoomChange = { zoomRatio = it },
-                    focusPoint = focusPoint,
-                    onFocusPointChange = { focusPoint = it },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-                CameraControls(
-                    landscape = true,
-                    targetName = targetName,
-                    locationStatus = locationStatus,
-                    torchEnabled = torchEnabled,
-                    flashAvailable = flashAvailable,
-                    cameraSwitchAvailable = frontCameraAvailable || usingFrontCamera,
-                    usingFrontCamera = usingFrontCamera,
-                    isCapturing = isCapturing || processing,
-                    onClose = onClose,
-                    onToggleTorch = {
-                        torchEnabled = !torchEnabled
-                        controller.enableTorch(torchEnabled)
-                    },
-                    onCapture = ::capture,
-                    onSwitchCamera = ::switchCamera,
-                    modifier = Modifier
-                        .width(140.dp)
-                        .fillMaxHeight(),
-                )
-            }
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .safeDrawingPadding(),
-            ) {
-                CameraTopBar(
-                    targetName = targetName,
-                    torchEnabled = torchEnabled,
-                    flashAvailable = flashAvailable,
-                    cameraSwitchAvailable = frontCameraAvailable || usingFrontCamera,
-                    usingFrontCamera = usingFrontCamera,
-                    onClose = onClose,
-                    onToggleTorch = {
-                        torchEnabled = !torchEnabled
-                        controller.enableTorch(torchEnabled)
-                    },
-                    onSwitchCamera = ::switchCamera,
-                )
-                CameraViewport(
-                    previewView = previewView,
-                    controller = controller,
-                    targetName = targetName,
-                    locationStatus = locationStatus,
-                    zoomRatio = zoomRatio,
-                    onZoomChange = { zoomRatio = it },
-                    focusPoint = focusPoint,
-                    onFocusPointChange = { focusPoint = it },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                )
-                LocationStatusRow(locationStatus)
-                ShutterRow(
-                    enabled = !isCapturing && !processing,
-                    onCapture = ::capture,
-                )
-            }
-        }
-
-        AnimatedVisibility(
-            visible = pending != null || cameraError != null,
-            modifier = Modifier.fillMaxSize(),
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .semantics { role = Role.Image },
         ) {
-            CaptureOverlay(
-                pending = pending,
-                error = cameraError,
-                onDismissError = { cameraError = null },
-            )
+            val landscape = maxWidth > maxHeight
+            if (landscape) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding(),
+                ) {
+                    CameraViewport(
+                        previewView = previewView,
+                        controller = controller,
+                        targetName = targetName,
+                        locationStatus = locationStatus,
+                        zoomRatio = zoomRatio,
+                        onZoomChange = { zoomRatio = it },
+                        focusPoint = focusPoint,
+                        onFocusPointChange = { focusPoint = it },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+                    )
+                    CameraControls(
+                        landscape = true,
+                        targetName = targetName,
+                        locationStatus = locationStatus,
+                        torchEnabled = torchEnabled,
+                        flashAvailable = flashAvailable,
+                        cameraSwitchAvailable = frontCameraAvailable || usingFrontCamera,
+                        usingFrontCamera = usingFrontCamera,
+                        isCapturing = isCapturing || processing,
+                        onClose = onClose,
+                        onToggleTorch = {
+                            torchEnabled = !torchEnabled
+                            controller.enableTorch(torchEnabled)
+                        },
+                        onCapture = ::capture,
+                        onSwitchCamera = ::switchCamera,
+                        modifier = Modifier
+                            .width(140.dp)
+                            .fillMaxHeight(),
+                    )
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding(),
+                ) {
+                    CameraTopBar(
+                        targetName = targetName,
+                        torchEnabled = torchEnabled,
+                        flashAvailable = flashAvailable,
+                        cameraSwitchAvailable = frontCameraAvailable || usingFrontCamera,
+                        usingFrontCamera = usingFrontCamera,
+                        onClose = onClose,
+                        onToggleTorch = {
+                            torchEnabled = !torchEnabled
+                            controller.enableTorch(torchEnabled)
+                        },
+                        onSwitchCamera = ::switchCamera,
+                    )
+                    CameraViewport(
+                        previewView = previewView,
+                        controller = controller,
+                        targetName = targetName,
+                        locationStatus = locationStatus,
+                        zoomRatio = zoomRatio,
+                        onZoomChange = { zoomRatio = it },
+                        focusPoint = focusPoint,
+                        onFocusPointChange = { focusPoint = it },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                    )
+                    LocationStatusRow(locationStatus)
+                    ShutterRow(
+                        enabled = !isCapturing && !processing,
+                        onCapture = ::capture,
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                visible = pending != null || cameraError != null,
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                CaptureOverlay(
+                    pending = pending,
+                    error = cameraError,
+                    onDismissError = { cameraError = null },
+                )
+            }
         }
     }
 }
@@ -653,47 +659,62 @@ private fun CameraTopBar(
     onToggleTorch: () -> Unit,
     onSwitchCamera: () -> Unit,
 ) {
-    Row(
+    val contentColor = MaterialTheme.colorScheme.onSurface
+    Surface(
         modifier = Modifier
-            .fillMaxWidth()
-            .height(64.dp)
-            .padding(horizontal = BeaconSpacing.sm.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = contentColor,
     ) {
-        IconButton(onClick = onClose, modifier = Modifier.size(BeaconSize.minimumTouch.dp)) {
-            Icon(Icons.Rounded.Close, contentDescription = "关闭相机")
-        }
-        Text(
-            text = "拍摄 · $targetName",
-            style = MaterialTheme.typography.titleMedium,
-            maxLines = 1,
+        Row(
             modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = BeaconSpacing.xs.dp),
-        )
-        IconButton(
-            onClick = onSwitchCamera,
-            enabled = cameraSwitchAvailable,
-            modifier = Modifier.size(BeaconSize.minimumTouch.dp),
+                .fillMaxWidth()
+                .height(64.dp)
+                .padding(horizontal = BeaconSpacing.sm.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Cameraswitch,
-                contentDescription = if (usingFrontCamera) {
-                    "切换到后置摄像头"
-                } else {
-                    "切换到前置摄像头"
-                },
+            IconButton(onClick = onClose, modifier = Modifier.size(BeaconSize.minimumTouch.dp)) {
+                Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = "关闭相机",
+                    tint = contentColor,
+                )
+            }
+            Text(
+                text = "拍摄 · $targetName",
+                style = MaterialTheme.typography.titleMedium,
+                color = contentColor,
+                maxLines = 1,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = BeaconSpacing.xs.dp),
             )
-        }
-        IconButton(
-            onClick = onToggleTorch,
-            enabled = flashAvailable,
-            modifier = Modifier.size(BeaconSize.minimumTouch.dp),
-        ) {
-            Icon(
-                imageVector = if (torchEnabled) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
-                contentDescription = if (torchEnabled) "关闭闪光灯" else "打开闪光灯",
-            )
+            IconButton(
+                onClick = onSwitchCamera,
+                enabled = cameraSwitchAvailable,
+                modifier = Modifier.size(BeaconSize.minimumTouch.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Cameraswitch,
+                    contentDescription = if (usingFrontCamera) {
+                        "切换到后置摄像头"
+                    } else {
+                        "切换到前置摄像头"
+                    },
+                    tint = contentColor.copy(alpha = if (cameraSwitchAvailable) 1f else 0.38f),
+                )
+            }
+            IconButton(
+                onClick = onToggleTorch,
+                enabled = flashAvailable,
+                modifier = Modifier.size(BeaconSize.minimumTouch.dp),
+            ) {
+                Icon(
+                    imageVector = if (torchEnabled) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
+                    contentDescription = if (torchEnabled) "关闭闪光灯" else "打开闪光灯",
+                    tint = contentColor.copy(alpha = if (flashAvailable) 1f else 0.38f),
+                )
+            }
         }
     }
 }
