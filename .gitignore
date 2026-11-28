@@ -4,6 +4,9 @@
 .kotlin/
 **/build/
 captures/
+/dist/
+*.apk
+*.aab
 
 # Local machine configuration
 local.properties
@@ -15,6 +18,14 @@ local.properties
 # Signing material
 *.jks
 *.keystore
+*.p12
+*.pem
+keystore.properties
+
+# Local secrets
+.env
+.env.*
+secrets.properties
 
 # Manual emulator evidence and UI dumps
 /beacon-*.png
